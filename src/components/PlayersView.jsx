@@ -36,7 +36,7 @@ export default function PlayersView({ onSelectPlayer }) {
     <div>
       <div className="flex justify-between items-center mb-4">
         <h1 className="text-2xl font-bold text-gray-800">Jugadores</h1>
-        <button onClick={() => setShowForm(!showForm)} className="bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-sm">+ Añadir</button>
+        <button onClick={() => setShowForm(!showForm)} className="bg-sky-500 text-white px-4 py-2 rounded-lg font-bold text-sm">+ Añadir</button>
       </div>
 
       {showForm && (
@@ -69,7 +69,7 @@ export default function PlayersView({ onSelectPlayer }) {
       <div className="space-y-3">
         {players.map(p => (
           <div key={p.id} onClick={() => onSelectPlayer(p.id)} className="bg-white p-4 rounded-2xl shadow-sm flex items-center space-x-4 cursor-pointer active:bg-gray-50">
-            <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold text-xl">
+            <div className="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center text-sky-500 font-bold text-xl">
               {p.name.charAt(0)}
             </div>
             <div>

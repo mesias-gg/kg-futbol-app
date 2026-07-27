@@ -60,7 +60,7 @@ export default function SessionDetailView({ sessionId, onBack }) {
 
   return (
     <div>
-      <button onClick={onBack} className="mb-4 text-green-600 font-bold flex items-center">
+      <button onClick={onBack} className="mb-4 text-sky-600 font-bold flex items-center">
         <svg className="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
         Volver al Calendario
       </button>
@@ -73,7 +73,7 @@ export default function SessionDetailView({ sessionId, onBack }) {
 
       <div className="flex justify-between items-center mb-4">
         <h3 className="font-bold text-gray-800">Jugadores ({assignedPlayers.length})</h3>
-        <button onClick={() => setShowAddPlayers(!showAddPlayers)} className="bg-green-600 text-white px-3 py-1.5 rounded-lg font-bold text-sm">+ Añadir</button>
+        <button onClick={() => setShowAddPlayers(!showAddPlayers)} className="bg-sky-600 text-white px-3 py-1.5 rounded-lg font-bold text-sm">+ Añadir</button>
       </div>
 
       {/* LISTA PARA AÑADIR JUGADORES */}
@@ -98,7 +98,7 @@ export default function SessionDetailView({ sessionId, onBack }) {
           <div key={sp.id} className="bg-white p-4 rounded-2xl shadow-sm">
             <div className="flex justify-between items-center mb-3">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">
+                <div className="w-10 h-10 bg-sky-100 rounded-full flex items-center justify-center text-sky-600 font-bold">
                   {sp.players.name.charAt(0)}
                 </div>
                 <p className="font-bold text-gray-800">{sp.players.name}</p>

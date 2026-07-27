@@ -46,7 +46,7 @@ export default function CalendarView({ onSelectSession }) {
     <div>
       <div className="flex justify-between items-center mb-4">
         <h1 className="text-2xl font-bold text-gray-800">Calendario</h1>
-        <button onClick={() => setShowForm(!showForm)} className="bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-sm">+ Sesión</button>
+        <button onClick={() => setShowForm(!showForm)} className="bg-sky-500 text-white px-4 py-2 rounded-lg font-bold text-sm">+ Sesión</button>
       </div>
 
       {showForm && (
@@ -75,7 +75,7 @@ export default function CalendarView({ onSelectSession }) {
         {sessions.map(s => (
           <div key={s.id} onClick={() => onSelectSession(s.id)} className="bg-white p-4 rounded-2xl shadow-sm cursor-pointer active:bg-gray-50">
             <div className="flex justify-between items-center mb-2">
-              <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold capitalize">
+              <span className="bg-sky-100 text-sky-700 px-3 py-1 rounded-full text-xs font-bold capitalize">
                 {formatDate(s.date)}
               </span>
               <span className="text-sm font-bold text-gray-800">{s.start_time} {s.end_time && `- ${s.end_time}`}</span>

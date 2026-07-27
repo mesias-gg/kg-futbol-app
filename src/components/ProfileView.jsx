@@ -127,20 +127,20 @@ export default function ProfileView({ playerId, onBack }) {
   return (
     <div>
       <div className="flex justify-between items-center mb-4">
-        <button onClick={onBack} className="text-green-600 font-bold flex items-center">
+        <button onClick={onBack} className="text-sky-500 font-bold flex items-center">
           <svg className="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
           Volver
         </button>
         {!isEditing ? (
-          <button onClick={() => setIsEditing(true)} className="text-blue-600 font-bold text-sm">✏️ Editar</button>
+          <button onClick={() => setIsEditing(true)} className="text-amber-500 font-bold text-sm">✏️ Editar</button>
         ) : (
-          <button onClick={saveChanges} className="bg-green-600 text-white px-4 py-1 rounded-lg font-bold text-sm">Guardar</button>
+          <button onClick={saveChanges} className="bg-sky-500 text-white px-4 py-1 rounded-lg font-bold text-sm">Guardar</button>
         )}
       </div>
 
       {/* CABECERA DEL PERFIL */}
       <div className="bg-white rounded-2xl shadow-sm p-6 text-center mb-6">
-        <div className="w-24 h-24 bg-green-500 rounded-full mx-auto flex items-center justify-center text-white text-4xl font-bold mb-4">
+        <div className="w-24 h-24 bg-sky-500 rounded-full mx-auto flex items-center justify-center text-white text-4xl font-bold mb-4">
           {isEditing ? editName.charAt(0) : player.name.charAt(0)}
         </div>
         
@@ -175,11 +175,11 @@ export default function ProfileView({ playerId, onBack }) {
       {/* ESTADÍSTICAS GLOBALES */}
       <div className="grid grid-cols-2 gap-4 mb-6">
         <div className="bg-white p-4 rounded-2xl shadow-sm text-center">
-          <p className="text-3xl font-bold text-green-600">{attPercentage}%</p>
+          <p className="text-3xl font-bold text-sky-500">{attPercentage}%</p>
           <p className="text-sm text-gray-500">Asistencia</p>
         </div>
         <div className="bg-white p-4 rounded-2xl shadow-sm text-center">
-          <p className="text-3xl font-bold text-blue-600">{avgScore}</p>
+          <p className="text-3xl font-bold text-amber-500">{avgScore}</p>
           <p className="text-sm text-gray-500">Media Técnica</p>
         </div>
       </div>
@@ -200,7 +200,7 @@ export default function ProfileView({ playerId, onBack }) {
       <div className="bg-white p-6 rounded-2xl shadow-sm mb-6">
         <div className="flex justify-between items-center mb-4">
           <h3 className="font-bold text-gray-800">📊 Ficha Técnica</h3>
-          <button onClick={() => setShowEvalForm(!showEvalForm)} className="text-blue-600 font-bold text-sm">
+          <button onClick={() => setShowEvalForm(!showEvalForm)} className="text-amber-500 font-bold text-sm">
             {showEvalForm ? 'Cancelar' : '✏️ Evaluar'}
           </button>
         </div>
@@ -212,13 +212,13 @@ export default function ProfileView({ playerId, onBack }) {
               <div key={c.key}>
                 <div className="flex justify-between mb-1">
                   <span className="text-sm text-gray-600">{c.label}</span>
-                  <span className="text-sm font-bold text-green-600">{scores[c.key] || 5}</span>
+                  <span className="text-sm font-bold text-sky-500">{scores[c.key] || 5}</span>
                 </div>
                 <input 
                   type="range" min="1" max="10" 
                   value={scores[c.key] || 5} 
                   onChange={(e) => handleScoreChange(c.key, e.target.value)} 
-                  className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-green-600"
+                  className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-sky-500"
                 />
               </div>
             ))}
@@ -228,7 +228,7 @@ export default function ProfileView({ playerId, onBack }) {
               className="w-full px-3 py-2 rounded-lg border border-gray-300 mt-2" 
               placeholder="Comentarios del entrenador..."
             />
-            <button onClick={saveEvaluation} className="w-full bg-green-600 text-white py-2 rounded-lg font-bold">Guardar Evaluación</button>
+            <button onClick={saveEvaluation} className="w-full bg-sky-500 text-white py-2 rounded-lg font-bold">Guardar Evaluación</button>
           </div>
         ) : (
           // BARRAS DE PROGRESO
@@ -241,7 +241,7 @@ export default function ProfileView({ playerId, onBack }) {
                     <span className="text-sm font-bold">{evaluation[c.key]}</span>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2.5">
-                    <div className="bg-green-600 h-2.5 rounded-full" style={{ width: `${(evaluation[c.key] || 0) * 10}%` }}></div>
+                    <div className="bg-sky-500 h-2.5 rounded-full" style={{ width: `${(evaluation[c.key] || 0) * 10}%` }}></div>
                   </div>
                 </div>
               ))
