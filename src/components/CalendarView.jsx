@@ -12,7 +12,6 @@ export default function CalendarView({ onSelectSession }) {
   const [sessions, setSessions] = useState([])
   const [showForm, setShowForm] = useState(false)
   
-  // Campos del formulario
   const [date, setDate] = useState('')
   const [startTime, setStartTime] = useState('')
   const [endTime, setEndTime] = useState('')
@@ -23,7 +22,6 @@ export default function CalendarView({ onSelectSession }) {
   }, [])
 
   async function getSessions() {
-    // Ordenamos por fecha y por hora de inicio
     const { data, error } = await supabase.from('sessions').select('*').order('date', { ascending: true }).order('start_time', { ascending: true })
     if (error) console.log('error', error)
     else setSessions(data)
@@ -39,6 +37,15 @@ export default function CalendarView({ onSelectSession }) {
       setDate(''); setStartTime(''); setEndTime(''); setGroupName('')
       setShowForm(false)
       getSessions()
+    }
+  }
+
+  async function deleteSession(id, groupName) {
+    // Pedimos confirmación para evitar borrar por accidente
+    if (window.confirm(`¿Seguro que quieres borrar la sesión "${groupName || 'Entrenamiento'}"?`)) {
+      const { error } = await supabase.from('sessions').delete().eq('id', id)
+      if (error) alert("Error: " + error.message)
+      else getSessions() // Recargar la lista
     }
   }
 
@@ -73,15 +80,29 @@ export default function CalendarView({ onSelectSession }) {
 
       <div className="space-y-4">
         {sessions.map(s => (
-          <div key={s.id} onClick={() => onSelectSession(s.id)} className="bg-white p-4 rounded-2xl shadow-sm cursor-pointer active:bg-gray-50">
-            <div className="flex justify-between items-center mb-2">
-              <span className="bg-sky-100 text-sky-700 px-3 py-1 rounded-full text-xs font-bold capitalize">
-                {formatDate(s.date)}
-              </span>
-              <span className="text-sm font-bold text-gray-800">{s.start_time} {s.end_time && `- ${s.end_time}`}</span>
+          <div key={s.id} className="bg-white p-4 rounded-2xl shadow-sm flex items-center active:bg-gray-50">
+            {/* Parte izquierda: Tocar para abrir (flex-1 ocupa todo el espacio posible) */}
+            <div onClick={() => onSelectSession(s.id)} className="flex-1 cursor-pointer">
+              <div className="flex justify-between items-center mb-2">
+                <span className="bg-sky-100 text-sky-700 px-3 py-1 rounded-full text-xs font-bold capitalize">
+                  {formatDate(s.date)}
+                </span>
+                <span className="text-sm font-bold text-gray-800">{s.start_time} {s.end_time && `- ${s.end_time}`}</span>
+              </div>
+              <h3 className="font-bold text-gray-800 text-lg">{s.group_name || 'Entrenamiento General'}</h3>
+              <p className="text-sm text-gray-400 mt-1">Toca para ver alumnos y pasar lista</p>
             </div>
-            <h3 className="font-bold text-gray-800 text-lg">{s.group_name || 'Entrenamiento General'}</h3>
-            <p className="text-sm text-gray-400 mt-1">Toca para ver alumnos y pasar lista</p>
+
+            {/* Parte derecha: Botón de borrar */}
+            <button 
+              onClick={() => deleteSession(s.id, s.group_name)} 
+              className="text-red-400 hover:text-red-600 ml-3 p-2"
+              title="Borrar sesión"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
           </div>
         ))}
         {sessions.length === 0 && <p className="text-gray-500 text-center mt-10">No hay entrenamientos programados.</p>}
